@@ -1,6 +1,6 @@
-﻿# DjChat - Simple AI vibecoding expert for Delphi IDE
+﻿# DjChat - Delphi Vibecoding Plugin
 
-BPL plugin for Delphi 12+ that integrates Ollama AI directly into the IDE.
+BPL plugin for Delphi 12+ that integrates Ollama/OpenAI/Gigachat into IDE.
 
 ![Screenshot](Docs/Screenshots/1.1.png)
 
@@ -9,26 +9,29 @@ BPL plugin for Delphi 12+ that integrates Ollama AI directly into the IDE.
 - **Chat with AI** directly in Delphi (Tools → DjChat)
 - **Code analysis** of selected text or entire files
 - **Context-aware** with smart conversation history summarization
-- **Supports any local or cloud Ollama models**
+- **Supports both local Ollama and OpenAI clouds**
+- **Supports oauth (Gigachat)**
+- **Code markdown**
 - **It is free**
 
-You may use any of free or semi-free models from Ollama https://ollama.com/search including popular or free models.
+You may use any of free models from Ollama https://ollama.com/search, semi-free cloud models (Openrouter, Mistral etc) or exotic providers (Sber,Yandex).
 
 ## 🤔 Why This Exists
 
-In the beginning of 2026, Delphi 12 Community Edition has no proper vibecoding support. Yes, literally.
-And I couldn’t get a single free tool to run on Delphi 12/13, and the ones that did run didn’t maintain the context.
+In the beginning of 2026, Delphi 12 Community Edition had no proper vibecoding support. 
+Some of the free tools didn't run on my Delphi. Another didn’t maintain the context (!). Also there is no oauth support.
 So I built this project to bring simple AI-assisted coding to Delphi developers.
 
-**How it works:** The plugin connects to your local Ollama, which can run either local or cloud models.
+**How it works:** The plugin connects to local Ollama or OpenAI provider.
 
 **Local models** are free but require >8GB GPU VRAM and are slower (10-20 seconds per tiny response). For example, qwen3-coder:30b.
 
-**Cloud Ollama** works excellently; the free tier has limits (but they're more than sufficient). For example, qwen3-coder. Current list of free cloud models is here https://ollama.com/settings.
+**Cloud models** works excellently; it doesn't work like AI agent, but just like simple chat with history and some features.
 
-**Context management challenge:** Maintaining context is non-trivial and is handled by the client (plugin), not Ollama. The plugin sends the ENTIRE conversation history to the model, along with every question, occasionally compressing and summarizing context. The compression threshold depends on token limits (see Prefs):
-- **4k-8k tokens** is enough for an hour-long conversation with different but very short code snippets.
-- **30k-60k tokens** is needed for large multi-page files. 40k .pas file costs ~10k tokens.
+**Context management challenge:** As appeared, maintaining context is non-trivial and must be handled by the client (this plugin), not Ollama. The plugin sends the ENTIRE conversation history to the model, along with every question, occasionally compressing and summarizing context. The compression threshold depends on token limits (see Prefs):
+- **4k-8k tokens** is enough for an hour-long conversation with different but very short code snippets. Sometimes it looks to stupid.
+- **30k-60k tokens** is needed for large multi-page files. 40k .pas file costs ~10k tokens. Coding is appropriate.
+- **128k** is for adult vebocoding (added in 2027).
 
 ## 🚀 Quick Install
 
@@ -45,10 +48,19 @@ So I built this project to bring simple AI-assisted coding to Delphi developers.
 
 ## 📖 Usage
 
-1. Set your Ollama URL (default: http://localhost:11434) in Prefs. Test connection.
-2. Select model from dropdown and limit (match with your Ollama)
-3. Type your question or select code and click "Ask"
-4. Repeat important context if the model seems to lose track
+1. Set Ollama/OpenAI URL (default: http://localhost:11434) in Prefs. Test connection.
+2. Select model from dropdown (for Ollama set ctx limit exactly matched with Ollama's one)
+3. Type your question or paste code and click "Ask"
+4. Repeat important context if the model seems to lose track. Or clear the chat and start again.
+
+## 📋 Version 1.2 27/11/2026
+
+- OpenAI full API support (tested with free Mistral)
+- API key store per provider
+- oauth support (tested with Gigachat)
+- AlisaAI/YandexGPT support
+- Auto context value (Mistal only)
+- bugfixes, UI improvements
 
 ## 📋 Version 1.1 25/09/2026
 
