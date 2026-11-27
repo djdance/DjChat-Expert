@@ -4,7 +4,7 @@ interface
 
 uses
   Winapi.Windows, System.SysUtils, System.Classes, Vcl.Forms, Vcl.Menus,
-  IdGlobal,
+  //IdGlobal,
   ToolsAPI, ToolsAPI.Editor,Vcl.Dialogs, uChatFrm,Vcl.Controls;
 
 type
@@ -25,6 +25,7 @@ type
     function GetState: TWizardState;
     procedure Execute;
     function GetMenuText: string;
+    function IsIDEStillLoading: Boolean;
     procedure GetEditorSelection(out selectedText, Filename: string);
   end;
 
@@ -45,7 +46,7 @@ end;
 constructor TMiniChatExpert.Create;
 begin
   inherited Create;
-  GIdDefaultTextEncoding := encUTF8;  //test   . не помогает.
+  //GIdDefaultTextEncoding := encUTF8;  //test   . не помогает.
   AddToToolsMenu;
 end;
 
@@ -62,7 +63,7 @@ begin
         if SameText(NTAServices.MainMenu.Items[I].Name, 'ToolsMenu') then begin
           //создаем Tools - меню
           FAIToolsSubMenu := TMenuItem.Create(nil);
-          FAIToolsSubMenu.Caption := 'DjChat - Simple AI vibecoding expert';//+datetimetostr(now);
+          FAIToolsSubMenu.Caption := 'DjChat - Delphi Vibecoding Plugin';//+datetimetostr(now);
           FAIToolsSubMenu.Name := 'AIToolsSubMenu';
           NTAServices.MainMenu.Items[I].Add(FAIToolsSubMenu);
           //субменю
@@ -101,7 +102,7 @@ end;
 
 function TMiniChatExpert.GetMenuText: string;
 begin
-  Result := 'DjChat - Simple AI vibecoding expert';
+  Result := 'DjChat - Delphi Vibecoding Plugin';
 end;
 
 function TMiniChatExpert.GetName: string;
@@ -113,7 +114,11 @@ function TMiniChatExpert.GetState: TWizardState;
 begin
   Result := [wsEnabled];
 end;
-
+function TMiniChatExpert.IsIDEStillLoading: Boolean;
+begin
+  Result := not Assigned(BorlandIDEServices as IOTAModuleServices)
+         or not Assigned(BorlandIDEServices as IOTAEditorServices);
+end;
 
 
 

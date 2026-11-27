@@ -1,9 +1,9 @@
 object ChatForm: TChatForm
   Left = 0
   Top = 0
-  Caption = 'DjChat - Simple AI vibecoding expert'
-  ClientHeight = 471
-  ClientWidth = 722
+  Caption = 'DjChat - Delphi Vibecoding Plugin'
+  ClientHeight = 474
+  ClientWidth = 721
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -247,14 +247,15 @@ object ChatForm: TChatForm
   OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate
   OnDestroy = FormDestroy
+  OnResize = FormResize
   DesignSize = (
-    722
-    471)
+    721
+    474)
   TextHeight = 15
   object Splitter1: TSplitter
     Left = 0
-    Top = 335
-    Width = 722
+    Top = 338
+    Width = 721
     Height = 7
     Cursor = crVSplit
     Align = alBottom
@@ -262,10 +263,10 @@ object ChatForm: TChatForm
     ExplicitWidth = 624
   end
   object SummaryMemo: TMemo
-    Left = 368
+    Left = 367
     Top = 8
     Width = 346
-    Height = 158
+    Height = 161
     Anchors = [akTop, akRight, akBottom]
     BevelKind = bkSoft
     BevelOuter = bvRaised
@@ -288,8 +289,8 @@ object ChatForm: TChatForm
   end
   object AskPanel: TPanel
     Left = 0
-    Top = 342
-    Width = 722
+    Top = 345
+    Width = 721
     Height = 129
     Align = alBottom
     BevelOuter = bvNone
@@ -298,7 +299,7 @@ object ChatForm: TChatForm
     TabOrder = 0
     object btnSend: TButton
       AlignWithMargins = True
-      Left = 644
+      Left = 643
       Top = 33
       Width = 75
       Height = 74
@@ -314,7 +315,7 @@ object ChatForm: TChatForm
       AlignWithMargins = True
       Left = 3
       Top = 33
-      Width = 635
+      Width = 634
       Height = 74
       Align = alClient
       Ctl3D = True
@@ -329,7 +330,7 @@ object ChatForm: TChatForm
       AlignWithMargins = True
       Left = 3
       Top = 3
-      Width = 716
+      Width = 715
       Height = 24
       Align = alTop
       BevelOuter = bvNone
@@ -350,11 +351,26 @@ object ChatForm: TChatForm
         Layout = tlCenter
         ExplicitHeight = 15
       end
+      object PrefsSpeedButton: TSpeedButton
+        AlignWithMargins = True
+        Left = 677
+        Top = 0
+        Width = 35
+        Height = 24
+        Margins.Top = 0
+        Margins.Bottom = 0
+        Align = alRight
+        Caption = 'Prefs'
+        Spacing = 0
+        Transparent = False
+        OnClick = PrefsButtonClick
+        ExplicitLeft = 679
+      end
       object AttachFileCheckBox: TCheckBox
         AlignWithMargins = True
         Left = 214
         Top = 3
-        Width = 358
+        Width = 316
         Height = 18
         Margins.Left = 10
         Align = alClient
@@ -381,7 +397,7 @@ object ChatForm: TChatForm
       end
       object ClearChatButton: TButton
         AlignWithMargins = True
-        Left = 602
+        Left = 560
         Top = 0
         Width = 66
         Height = 24
@@ -395,7 +411,7 @@ object ChatForm: TChatForm
       end
       object PrefsButton: TButton
         AlignWithMargins = True
-        Left = 674
+        Left = 632
         Top = 0
         Width = 39
         Height = 24
@@ -404,11 +420,12 @@ object ChatForm: TChatForm
         Align = alRight
         Caption = 'Prefs'
         TabOrder = 3
+        Visible = False
         WordWrap = True
         OnClick = PrefsButtonClick
       end
       object ActivityIndicator1: TActivityIndicator
-        Left = 575
+        Left = 533
         Top = 0
         Cursor = crAppStart
         Hint = 'Press to abort'
@@ -421,54 +438,63 @@ object ChatForm: TChatForm
     object StatusBar1: TStatusBar
       Left = 0
       Top = 110
-      Width = 722
+      Width = 721
       Height = 19
       Panels = <
         item
-          Width = 50
+          Width = 300
+        end
+        item
+          Style = psOwnerDraw
+          Width = 200
         end>
+      OnDrawPanel = StatusBar1DrawPanel
     end
   end
   object OptionsPanel: TPanel
     Left = 0
-    Top = 172
-    Width = 722
+    Top = 175
+    Width = 721
     Height = 163
     Align = alBottom
+    BevelWidth = 3
+    BorderWidth = 3
     Caption = 'OptionsPanel'
+    Color = 15000804
     DoubleBuffered = True
+    ParentBackground = False
     ParentDoubleBuffered = False
     ShowCaption = False
     TabOrder = 1
     Visible = False
     DesignSize = (
-      722
+      721
       163)
     object Label2: TLabel
       AlignWithMargins = True
-      Left = 4
-      Top = 4
-      Width = 714
+      Left = 9
+      Top = 9
+      Width = 703
       Height = 15
       Align = alTop
-      Caption = 'Ollama URL (example: http://192.168.0.2:11434)'
+      Caption = 'Ollama/OpenAI URL (example: http://192.168.0.2:11434)'
       Layout = tlCenter
-      ExplicitWidth = 249
+      ExplicitWidth = 294
     end
     object Label3: TLabel
       AlignWithMargins = True
-      Left = 4
-      Top = 48
-      Width = 714
+      Left = 9
+      Top = 53
+      Width = 703
       Height = 15
       Align = alTop
-      Caption = 'Ollama model'
+      Caption = 'AI model'
       Layout = tlCenter
-      ExplicitWidth = 75
+      ExplicitWidth = 48
     end
     object OllamaTestButton: TButton
-      Left = 539
-      Top = 2
+      Left = 534
+      Top = 6
       Width = 111
       Height = 18
       Hint = 'Just to check network'
@@ -483,15 +509,15 @@ object ChatForm: TChatForm
       OnClick = OllamaTestButtonClick
     end
     object SummaryMemoShowButton: TButton
-      Left = 632
-      Top = 46
+      Left = 627
+      Top = 51
       Width = 84
       Height = 18
-      Hint = 'What is sending to Ollama and what was summarized'
+      Hint = 'Raw sent/received data'
       Margins.Top = 0
       Margins.Bottom = 0
       Anchors = [akTop, akRight]
-      Caption = 'Summary log'
+      Caption = 'Debug log'
       ParentShowHint = False
       ShowHint = True
       TabOrder = 1
@@ -500,9 +526,9 @@ object ChatForm: TChatForm
     end
     object Panel2: TPanel
       AlignWithMargins = True
-      Left = 4
-      Top = 123
-      Width = 714
+      Left = 9
+      Top = 128
+      Width = 703
       Height = 27
       Align = alTop
       BevelOuter = bvNone
@@ -526,18 +552,22 @@ object ChatForm: TChatForm
         AlignWithMargins = True
         Left = 65
         Top = 3
-        Width = 646
+        Width = 635
         Height = 21
         Align = alClient
+        BevelInner = bvNone
+        BevelOuter = bvNone
+        Ctl3D = True
+        ParentCtl3D = False
         TabOrder = 0
         ExplicitHeight = 23
       end
     end
     object Panel3: TPanel
       AlignWithMargins = True
-      Left = 4
-      Top = 92
-      Width = 714
+      Left = 9
+      Top = 97
+      Width = 703
       Height = 25
       Align = alTop
       BevelOuter = bvNone
@@ -546,23 +576,23 @@ object ChatForm: TChatForm
       TabOrder = 3
       object WarnLabel: TLabel
         AlignWithMargins = True
-        Left = 47
+        Left = 67
         Top = 3
-        Width = 664
+        Width = 633
         Height = 19
         Align = alClient
         Caption = 
-          'Ollama context length (must match with your Ollama settings) 409' +
-          '6 for tests, 32768/64000 for vibecoding'
+          'Context length (must match with provider settings) 4096 for test' +
+          's, 32768/64000 for vibecoding'
         Layout = tlCenter
-        ExplicitWidth = 554
+        ExplicitWidth = 494
         ExplicitHeight = 15
       end
       object ModelContextLimitEdit: TEdit
         AlignWithMargins = True
         Left = 3
         Top = 3
-        Width = 38
+        Width = 58
         Height = 19
         Align = alLeft
         TabOrder = 0
@@ -571,18 +601,18 @@ object ChatForm: TChatForm
       end
     end
     object Panel4: TPanel
-      Left = 1
-      Top = 22
-      Width = 720
+      Left = 6
+      Top = 27
+      Width = 709
       Height = 23
       Align = alTop
       BevelOuter = bvNone
       Caption = 'Panel4'
       ShowCaption = False
       TabOrder = 4
-      object OpenRouterApiKeyEdit: TEdit
+      object ApiKeyEdit: TEdit
         AlignWithMargins = True
-        Left = 360
+        Left = 349
         Top = 0
         Width = 357
         Height = 23
@@ -591,22 +621,30 @@ object ChatForm: TChatForm
         Align = alRight
         Anchors = []
         AutoSize = False
+        BevelInner = bvNone
+        BevelOuter = bvNone
         Ctl3D = True
         ParentCtl3D = False
         TabOrder = 0
         Text = 'API key'
         Visible = False
+        OnEnter = ApiKeyEditEnter
+        OnExit = ApiKeyEditExit
       end
       object modelUrlEdit: TComboBox
         AlignWithMargins = True
         Left = 3
         Top = 0
-        Width = 351
+        Width = 340
         Height = 23
         Margins.Top = 0
         Margins.Bottom = 0
         Align = alClient
         AutoComplete = False
+        BevelInner = bvNone
+        BevelOuter = bvNone
+        Ctl3D = True
+        ParentCtl3D = False
         TabOrder = 1
         OnChange = modelUrlEditChange
         Items.Strings = (
@@ -615,8 +653,8 @@ object ChatForm: TChatForm
       end
     end
     object Button1: TButton
-      Left = 488
-      Top = 46
+      Left = 483
+      Top = 51
       Width = 138
       Height = 18
       Hint = 'What is sending to Ollama and what was summarized'
@@ -631,8 +669,8 @@ object ChatForm: TChatForm
       OnClick = Button1Click
     end
     object OllamaPingButton: TButton
-      Left = 656
-      Top = 2
+      Left = 651
+      Top = 6
       Width = 60
       Height = 18
       Hint = 'Will ask AI to answer simply "YES"'
@@ -647,9 +685,9 @@ object ChatForm: TChatForm
       OnClick = OllamaPingButtonClick
     end
     object Panel5: TPanel
-      Left = 1
-      Top = 66
-      Width = 720
+      Left = 6
+      Top = 71
+      Width = 709
       Height = 23
       Align = alTop
       BevelOuter = bvNone
@@ -660,19 +698,23 @@ object ChatForm: TChatForm
         AlignWithMargins = True
         Left = 3
         Top = 0
-        Width = 351
+        Width = 340
         Height = 23
         Margins.Top = 0
         Margins.Bottom = 0
         Align = alClient
         AutoComplete = False
+        BevelInner = bvNone
+        BevelOuter = bvNone
+        Ctl3D = True
+        ParentCtl3D = False
         TabOrder = 0
         OnCloseUp = ModelComboBoxCloseUp
         OnDropDown = ModelComboBoxDropDown
       end
       object ModelCommentEdit: TEdit
         AlignWithMargins = True
-        Left = 360
+        Left = 349
         Top = 0
         Width = 357
         Height = 23
@@ -681,6 +723,8 @@ object ChatForm: TChatForm
         Align = alRight
         Anchors = []
         AutoSize = False
+        BevelInner = bvNone
+        BevelOuter = bvNone
         Ctl3D = True
         ParentCtl3D = False
         TabOrder = 1
@@ -692,7 +736,7 @@ object ChatForm: TChatForm
   object TokenUsageProgressBar: TProgressBar
     Left = 0
     Top = 0
-    Width = 722
+    Width = 721
     Height = 3
     Hint = 'Tokens needed for context'
     Align = alTop
@@ -705,8 +749,8 @@ object ChatForm: TChatForm
     AlignWithMargins = True
     Left = 3
     Top = 3
-    Width = 716
-    Height = 166
+    Width = 715
+    Height = 169
     Margins.Top = 0
     Align = alClient
     BevelInner = bvNone
