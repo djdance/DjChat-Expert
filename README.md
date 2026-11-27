@@ -9,8 +9,8 @@ BPL plugin for Delphi 12+ that integrates Ollama/OpenAI/Gigachat into IDE.
 - **Chat with AI** directly in Delphi (Tools → DjChat)
 - **Code analysis** of selected text or entire files
 - **Context-aware** with smart conversation history summarization
-- **Supports both local Ollama and OpenAI clouds**
-- **Supports oauth (Gigachat)**
+- **Supports both** local Ollama and OpenAI clouds
+- **Supports oauth** (Gigachat)
 - **Code markdown**
 - **It is free**
 
@@ -49,17 +49,17 @@ So I built this project to bring simple AI-assisted coding to Delphi developers.
 ## 📖 Usage
 
 1. Set Ollama/OpenAI URL (default: http://localhost:11434) in Prefs. Test connection.
-2. Select model from dropdown (for Ollama set ctx limit exactly matched with Ollama's one)
+2. Select model from dropdown (and for Ollama, set ctx limit exactly matched with Ollama's one)
 3. Type your question or paste code and click "Ask"
 4. Repeat important context if the model seems to lose track. Or clear the chat and start again.
 
 ## 📋 Version 1.2 27/11/2026
 
 - OpenAI full API support (tested with free Mistral)
-- API key store per provider
+- API key storage per provider
 - oauth support (tested with Gigachat)
 - AlisaAI/YandexGPT support
-- Auto context value (Mistal only)
+- Auto context recognition (Mistal only)
 - bugfixes, UI improvements
 
 ## 📋 Version 1.1 25/09/2026
@@ -75,7 +75,7 @@ So I built this project to bring simple AI-assisted coding to Delphi developers.
 
 - [v] **Code highlighting**
 - [v] **Model comments**
-- [ ] **OpenRouter and another local AI provider support**
+- [v] **OpenAI support**
 - [ ] **Smarter summarization** (more intelligent context compression)
 - [ ] **Export conversations** to markdown/docs
 
